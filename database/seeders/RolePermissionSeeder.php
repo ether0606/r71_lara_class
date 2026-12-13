@@ -18,6 +18,17 @@ class RolePermissionSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
+        // 2. Disable foreign key checks and truncate tables to reset auto-increment IDs
+        Schema::disableForeignKeyConstraints();
+        
+        DB::table('role_has_permissions')->truncate();
+        DB::table('model_has_permissions')->truncate();
+        DB::table('model_has_roles')->truncate();
+        Permission::truncate();
+        Role::truncate();
+        
+        Schema::enableForeignKeyConstraints();
+
         Permission::create(['name' => 'create post']);
         Permission::create(['name' => 'edit post']);
 
