@@ -19,6 +19,8 @@ class ProductResource extends JsonResource
             'name' => (string) $this->name,
             'description' => (string) $this->description,
             'price' => (float) $this->price,
+            'category_id' => (int) $this->category_id,
+            'category' => $this->category?->name
         ];
     }
 }

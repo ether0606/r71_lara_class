@@ -24,7 +24,6 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $request->category_id = 1; // Set the category_id to 1
         $product = Product::create($request->all());
         return new ProductResource($product);
     }
@@ -42,7 +41,6 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        $request->category_id = 1; // Set the category_id to 1
         $product->update($request->all());
         return new ProductResource($product);
     }
